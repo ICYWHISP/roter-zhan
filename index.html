@@ -2604,6 +2604,10 @@
     document.getElementById('historyFilters').addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-pill');
       if (!btn) return;
+            document.querySelectorAll('#historyFilters .filter-pill').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderHistoryAndTotals();
+    });
     document.getElementById('addEntryForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const date = document.getElementById('entryDate').value;
