@@ -2879,11 +2879,12 @@
     const openBackup = () => backupModal.classList.add('open');
     const closeBackup = () => backupModal.classList.remove('open');
 
-    document.getElementById('openBackupNavBtn').addEventListener('click', openBackup);
-    document.getElementById('quickBackupBtn').addEventListener('click', openBackup);
-    document.getElementById('closeBackupModal').addEventListener('click', closeBackup);
+        document.getElementById('openBackupNavBtn')?.addEventListener('click', openBackup);
+    document.getElementById('quickBackupBtn')?.addEventListener('click', openBackup);
+    document.getElementById('closeBackupModal')?.addEventListener('click', closeBackup);
+    backupModal?.addEventListener('click', (e) => { if (e.target === backupModal) closeBackup(); });
 
-    document.getElementById('exportJsonBtn').addEventListener('click', async () => {
+    document.getElementById('exportJsonBtn')?.addEventListener('click', async () => {
       try {
         const photos = sb ? cachedPhotos : await getAllPhotos();
         const payload = {
